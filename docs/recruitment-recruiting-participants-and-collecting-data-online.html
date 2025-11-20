@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 6 Recruitment: recruiting participants and collecting data online | Creating Online Experiments</title>
+  <meta name="description" content="Chapter 6 Recruitment: recruiting participants and collecting data online | Creating Online Experiments" />
+  <meta name="generator" content="bookdown 0.24 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 6 Recruitment: recruiting participants and collecting data online | Creating Online Experiments" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 6 Recruitment: recruiting participants and collecting data online | Creating Online Experiments" />
+  
+  
+  
+
+<meta name="author" content="Tasfia Ahsan [ahsant@my.yorku.ca, York University]" />
+
+
+<meta name="date" content="2022-04-19" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="consent-implementing-consent-form-and-demographics.html"/>
+
+<script src="libs/jquery-3.5.1/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.0.1/anchor-sections.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.0.1/anchor-sections.js"></script>
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Online Experiment</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Overview</a></li>
+<li class="chapter" data-level="2" data-path="initial-setup.html"><a href="initial-setup.html"><i class="fa fa-check"></i><b>2</b> Initial Setup</a><ul>
+<li class="chapter" data-level="2.1" data-path="initial-setup.html"><a href="initial-setup.html#building-setting-up-psychopy"><i class="fa fa-check"></i><b>2.1</b> <strong>Building:</strong> setting up <span>PsychoPy</span></a></li>
+<li class="chapter" data-level="2.2" data-path="initial-setup.html"><a href="initial-setup.html#hosting-setting-up-pavlovia"><i class="fa fa-check"></i><b>2.2</b> <strong>Hosting:</strong> setting up <span>Pavlovia</span></a></li>
+<li class="chapter" data-level="2.3" data-path="initial-setup.html"><a href="initial-setup.html#consent-setting-up-consent-form-through-survey-website-qualtrics-google-form."><i class="fa fa-check"></i><b>2.3</b> <strong>Consent:</strong> setting up consent form through survey website (Qualtrics, Google Form).</a></li>
+<li class="chapter" data-level="2.4" data-path="initial-setup.html"><a href="initial-setup.html#recruitment-setting-up-recruitment-websites-urpp-prolific"><i class="fa fa-check"></i><b>2.4</b> <strong>Recruitment:</strong> setting up recruitment websites (URPP, Prolific)</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html"><i class="fa fa-check"></i><b>3</b> <strong>Building:</strong> PsychoPy Builder Interface</a><ul>
+<li class="chapter" data-level="3.1" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#building-the-posner-cuing-task-experiment"><i class="fa fa-check"></i><b>3.1</b> Building the Posner Cuing Task experiment</a><ul>
+<li class="chapter" data-level="3.1.1" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#excel"><i class="fa fa-check"></i><b>3.1.1</b> Excel</a></li>
+<li class="chapter" data-level="3.1.2" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#builder"><i class="fa fa-check"></i><b>3.1.2</b> Builder</a></li>
+<li class="chapter" data-level="3.1.3" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#linking-excel-to-builder-using-a-loop"><i class="fa fa-check"></i><b>3.1.3</b> Linking Excel to Builder using a loop</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#adding-practice-trials"><i class="fa fa-check"></i><b>3.2</b> Adding Practice Trials</a></li>
+<li class="chapter" data-level="3.3" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#adding-instructions-transition-and-goodbye-screen"><i class="fa fa-check"></i><b>3.3</b> Adding instructions, transition and goodbye screen</a><ul>
+<li class="chapter" data-level="3.3.1" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#instruction-screen"><i class="fa fa-check"></i><b>3.3.1</b> Instruction screen</a></li>
+<li class="chapter" data-level="3.3.2" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#transition-screen"><i class="fa fa-check"></i><b>3.3.2</b> Transition screen</a></li>
+<li class="chapter" data-level="3.3.3" data-path="building-psychopy-builder-interface.html"><a href="building-psychopy-builder-interface.html#goodbye-screen"><i class="fa fa-check"></i><b>3.3.3</b> Goodbye screen</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="hosting-pavlovia.html"><a href="hosting-pavlovia.html"><i class="fa fa-check"></i><b>4</b> <strong>Hosting:</strong> Pavlovia</a><ul>
+<li class="chapter" data-level="4.1" data-path="hosting-pavlovia.html"><a href="hosting-pavlovia.html#pushing-the-posner-cuing-task-online"><i class="fa fa-check"></i><b>4.1</b> Pushing the Posner Cuing Task online</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="consent-implementing-consent-form-and-demographics.html"><a href="consent-implementing-consent-form-and-demographics.html"><i class="fa fa-check"></i><b>5</b> <strong>Consent:</strong> Implementing consent form and demographics</a><ul>
+<li class="chapter" data-level="5.1" data-path="consent-implementing-consent-form-and-demographics.html"><a href="consent-implementing-consent-form-and-demographics.html#adding-consent-form-through-qualtrics"><i class="fa fa-check"></i><b>5.1</b> Adding consent form through <span>Qualtrics</span></a></li>
+<li class="chapter" data-level="5.2" data-path="consent-implementing-consent-form-and-demographics.html"><a href="consent-implementing-consent-form-and-demographics.html#adding-consent-form-through-psychopy"><i class="fa fa-check"></i><b>5.2</b> Adding consent form through PsychoPy</a></li>
+<li class="chapter" data-level="5.3" data-path="consent-implementing-consent-form-and-demographics.html"><a href="consent-implementing-consent-form-and-demographics.html#adding-consent-form-through-google-forms"><i class="fa fa-check"></i><b>5.3</b> Adding consent form through <span>Google Forms</span></a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html"><i class="fa fa-check"></i><b>6</b> <strong>Recruitment:</strong> recruiting participants and collecting data online</a><ul>
+<li class="chapter" data-level="6.1" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html#recruiting-from-sona-undergraduate-research-participant-pool-urpp"><i class="fa fa-check"></i><b>6.1</b> Recruiting from SONA: Undergraduate Research Participant Pool <span>URPP</span></a><ul>
+<li class="chapter" data-level="6.1.1" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html#urpp-qualtrics-pavlovia-urpp-automatic-process"><i class="fa fa-check"></i><b>6.1.1</b> URPP –&gt; Qualtrics –&gt; Pavlovia –&gt; URPP: Automatic Process</a></li>
+<li class="chapter" data-level="6.1.2" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html#urpp-pavlovia-urpp-automatic-process"><i class="fa fa-check"></i><b>6.1.2</b> URPP –&gt; Pavlovia –&gt; URPP: Automatic Process</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html#recruiting-from-prolific"><i class="fa fa-check"></i><b>6.2</b> Recruiting from <span>Prolific</span></a><ul>
+<li class="chapter" data-level="6.2.1" data-path="recruitment-recruiting-participants-and-collecting-data-online.html"><a href="recruitment-recruiting-participants-and-collecting-data-online.html#prolific-qualtrics-pavlovia-prolific-automatic-process"><i class="fa fa-check"></i><b>6.2.1</b> Prolific –&gt; Qualtrics –&gt; Pavlovia –&gt; Prolific: Automatic Process</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Creating Online Experiments</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="recruitment-recruiting-participants-and-collecting-data-online" class="section level1">
+<h1><span class="header-section-number">Chapter 6</span> <strong>Recruitment:</strong> recruiting participants and collecting data online</h1>
+<div id="recruiting-from-sona-undergraduate-research-participant-pool-urpp" class="section level2">
+<h2><span class="header-section-number">6.1</span> Recruiting from SONA: Undergraduate Research Participant Pool <a href="https://yorku.sona-systems.com/">URPP</a></h2>
+<p>We have set up all our websites separtely, now we will link all of them together using query strings. Query strings allow us to transfer Participant ID from one website to another.</p>
+<div id="urpp-qualtrics-pavlovia-urpp-automatic-process" class="section level3">
+<h3><span class="header-section-number">6.1.1</span> URPP –&gt; Qualtrics –&gt; Pavlovia –&gt; URPP: Automatic Process</h3>
+<p>Below are the steps required at each website to link everything together.</p>
+<p><strong>URPP:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Create a new study in URPP</li>
+<li>Under ’Study URL: paste Qualtrics survey link ending in ?id=%SURVEY_CODE%. This will pass the URPP code to Qualtrics through the variable id.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-3"></span>
+<img src="images/survey_code.png" alt="URL ending, URPP"  />
+<p class="caption">
+Figure 6.1: URL ending, URPP
+</p>
+</div></li>
+</ol>
+<p><strong>Qualtrics:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Go onto URPP code, right click to open options and select default choices</li>
+<li>Add a new embedded data element, type in id as a variable and click insert. This will allow Qualtrics to recongize the Participant’s ID as the variable id.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-4"></span>
+<img src="images/qualtrics_urpp.png" alt="embedded data field, Qualtrics"  />
+<p class="caption">
+Figure 6.2: embedded data field, Qualtrics
+</p>
+</div></li>
+<li>Go to end of the survey, and add ?participant=${e://Field/id} at end of the URL of your experiment. This will rename the SONA and Qualtrics participant ID from ‘id’ to ‘participant’ so Pavlovia can recognize it.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-5"></span>
+<img src="images/qualtrics_urpp_end.png" alt="URL ending, Qualtrics"  />
+<p class="caption">
+Figure 6.3: URL ending, Qualtrics
+</p>
+</div></li>
+</ol>
+<p><strong>URPP:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Go to study page and copy the link under ‘Qualtrics Redirect to a URL’.</li>
+<li>Return to PsychoPy, and click on Experimenter Settings –&gt; Online tab</li>
+<li>In ‘Completed URL’ enter the URPP link and change ${e://Field/id} with “+expInfo[‘participant’]” This changes the participant ID variable from ‘participant’ back to ‘id’ so URPP can recognize it and give credit to the participant.<br />
+</li>
+<li>Don’t forget to push the changes from PsychoPy to Pavlovia!</li>
+</ol>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-6"></span>
+<img src="images/urpp_psychopy.png" alt="URL ending, PsychoPy"  />
+<p class="caption">
+Figure 6.4: URL ending, PsychoPy
+</p>
+</div>
+</div>
+<div id="urpp-pavlovia-urpp-automatic-process" class="section level3">
+<h3><span class="header-section-number">6.1.2</span> URPP –&gt; Pavlovia –&gt; URPP: Automatic Process</h3>
+<p><strong>URPP:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Create a new study in URPP</li>
+<li>Under ‘Study URL: paste Pavlovia study URL ending in ?participant=%SURVEY_CODE%. This will pass the URPP code to Pavlovia through the variable ’participant’.</li>
+<li>Go to study page and copy the URPP completeion URL</li>
+</ol>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-7"></span>
+<img src="images/urpp_pavlovia.png" alt="URL ending, PsychoPy"  />
+<p class="caption">
+Figure 6.5: URL ending, PsychoPy
+</p>
+</div>
+<p><strong>PsychoPy:</strong></p>
+<ol start="4" style="list-style-type: decimal">
+<li>Click on Experimenter Settings on PsychoPy –&gt; Online tab</li>
+<li>Paste the URPP completion URL and add “+expInfo[‘participant’]” to end of it. This allows URPP and PsychoPy to communicate the participant ID through the variable ‘participant’</li>
+<li>Don’t forget to push the changes from PsychoPy to Pavlovia!</li>
+</ol>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-8"></span>
+<img src="images/urpp_psychopy.png" alt="URL ending, PsychoPy"  />
+<p class="caption">
+Figure 6.6: URL ending, PsychoPy
+</p>
+</div>
+</div>
+</div>
+<div id="recruiting-from-prolific" class="section level2">
+<h2><span class="header-section-number">6.2</span> Recruiting from <a href="https://www.prolific.co/">Prolific</a></h2>
+<div id="prolific-qualtrics-pavlovia-prolific-automatic-process" class="section level3">
+<h3><span class="header-section-number">6.2.1</span> Prolific –&gt; Qualtrics –&gt; Pavlovia –&gt; Prolific: Automatic Process</h3>
+<p><strong>Prolific:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Create a new study in Prolific</li>
+<li>Under ‘What is the URL of your study?’: paste Qualtrics survey link and click on ‘I’ll use URL parameters’. which will add the parameters to the end of the Qualtrics URL automatically.</li>
+<li>Click on ‘Configure parameters’ and change PROLIFIC PID –&gt; participant, STUDY ID –&gt; study_id, and SESSION ID –&gt; session, respectively. This will translate the default prolific variable names to those used in Qualtrics and PsychoPy.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-9"></span>
+<img src="images/prolific_param.png" alt="URL ending, Prolific"  />
+<p class="caption">
+Figure 6.7: URL ending, Prolific
+</p>
+</div></li>
+</ol>
+<p><strong>Qualtrics:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Go onto Prolific code section, right click to open options and select default choices</li>
+<li>Add a new embedded data element, type in ‘participant’ as a variable and click insert. This will allow Qualtrics to recongize the Participant’s ID as the variable ‘participant’.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-10"></span>
+<img src="images/prolific_code.png" alt="embedded data field, Qualtrics"  />
+<p class="caption">
+Figure 6.8: embedded data field, Qualtrics
+</p>
+</div></li>
+<li>Go to end of the survey, select ‘Redirect to URL’ and add ?participant=${e://Field/participant} at end of the Pavlovia URL of your experiment.
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-11"></span>
+<img src="images/end_prolific.png" alt="URL ending, Qualtrics"  />
+<p class="caption">
+Figure 6.9: URL ending, Qualtrics
+</p>
+</div></li>
+</ol>
+<p><strong>Prolific:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Go back to your study on Prolific, under ‘Study completion’ click on the option ‘I’ll redirect them using a URL’ and copy the link below.</li>
+<li>Return to PsychoPy, and click on Experimenter Settings –&gt; Online tab</li>
+<li>In ‘Completed URL’ enter the Prolific completion link and push your changes to Pavlovia!</li>
+</ol>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-12"></span>
+<img src="images/psychopy_prolific.png" alt="Study Completion, PsychoPy"  />
+<p class="caption">
+Figure 6.10: Study Completion, PsychoPy
+</p>
+</div>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="consent-implementing-consent-form-and-demographics.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": true,
+"twitter": true,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": "https://github.com/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/edit/master/06-Recruitment.Rmd",
+"text": "Edit"
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": "https://github.com/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/blob/master/06-Recruitment.Rmd",
+"text": null
+},
+"download": null,
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

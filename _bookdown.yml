@@ -1,0 +1,8 @@
+book_filename: "bookdownproj"
+output_dir: docs
+delete_merged_file: true
+edit: https://github.com/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/edit/master/%s
+view: https://github.com/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/blob/master/%s
+language:
+  ui:
+    chapter_name: "Chapter "

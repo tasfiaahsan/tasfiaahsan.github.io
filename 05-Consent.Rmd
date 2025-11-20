@@ -1,0 +1,149 @@
+# **Consent:** Implementing consent form and demographics 
+Below is the standard York University consent form template. We will be implementing this into our experiment today.
+
+>
+***Informed Consent Form*** – Name of Study
+>
+***Study name:*** Include the study name. 
+>
+***Purpose of the research:*** Include a statement about the purpose of the research. Include a statement indicating how the research will be conducted, presented and reported. 
+>
+***What you will be asked to do in the research:*** Include a statement regarding the role and/or responsibilities of the research participants. Include a statement regarding the estimated time commitment for the participation. If inducements will be offered, indicate them here.
+>
+***Risks and discomforts:*** Include a statement regarding any real or perceived risks or potential discomfort that may result from participation in the research. If there is a possibility of harm or discomfort it must be described and the mitigation methods must be indicated. 
+>
+***Benefits of the research and benefits to you:*** Include a statement regarding any benefits of the research as well as benefits to the research participants. 
+>
+***Voluntary participation:*** Include the following required text: “Your participation in the research is completely voluntary and that participants may choose to stop participating at any time. Indicate that a participant’s decision not to continue participating will not influence their relationship or the nature of their relationship with researchers or with staff of York University either now or in the future.”
+>
+***Withdrawal from the study:*** Include the following required text: “You may stop participating in the study at any time, for any reason, if you so decide. Your decision to stop participating, or to refuse to answer particular questions, will not affect your relationship with the researchers, York University, or any other group associated with this project. In the event that you withdraw from the study, all associated data collected will be immediately destroyed wherever possible.” If you are offering inducements, the following text is also required: “If you decide to stop participating, you will still be eligible to receive the promised pay for agreeing to be in the project“.
+>
+***Confidentiality:*** Indicate whether or not the interview documentation/recording of the participant will be associated with identifying information. Indicate how the data will be collected (e.g. handwritten notes, video/audio tapes, digital device, etc.). Indicate how the data will be stored, who will have access to it, and that it will be stored securely. Indicate how long the data will be stored and whether or not it will be destroyed after the study, and how it will be destroyed. If the data will not be destroyed, indicate where and how it will be archived. Include the following required text: “Confidentiality will be provided to the fullest extent possible by law.” 
+>
+***Questions about the research?*** Indicate that if a research participant has questions about the research in general or their role in the study that they should contact the researcher or their supervisor. Provide the supervisor’s name and telephone number and/or email address. Indicate that the graduate program office may also be contacted. Provide the contact information for the graduate program office. Include the following required text: “This research has been reviewed and approved by the Human Participants Review Sub-Committee, York University’s Ethics Review Board and conforms to the standards of the Canadian Tri-Council Research Ethics guidelines. If you have any questions about this process, or about your rights as a participant in the study, your may contact the Senior Manager and Policy Advisor for the Office of Research Ethics, 5th Floor, York Research Tower, York University, telephone 416-736-5914 or e-mail ore@yorku.ca”
+>
+***Legal Rights and Signatures:*** By checking the box below you consent to participate in the research project entitled: --name of project-- conducted by --name of investigator--, and indicate that you have understood the nature of this project and wish to participate. You also approve that the data obtained in the experiment might be uploaded to an open external repository to promote collaborative scientific efforts. The data will be anonymized and your identity will not be revealed. You are not waiving any of your legal rights by indicating consent.
+>
+
+## Adding consent form through [Qualtrics](https://www.qualtrics.com/)
+
+Sign into Qualtrics, Create a new project --> Survey
+
+1. The first question will set up the participant to input their unique identification number (Participant ID). For instance, participants coming from SONA would put in their URPP code. This is important to annonymously keep track of participants and their data.
+
+```{r, echo=FALSE, fig.cap="identification code, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/Q1.png")
+```
+
+
+2. The next question will be the consent form. This question should be in a multiple choice format with only one choice, and forced response requirement. Setting up this way requires the participant to actively interact with the consent form (click to consent) in order to move to the experiment. 
+
+```{r, echo=FALSE, fig.cap="consent form, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/Q2.png")
+```
+
+
+The next two questions are there to collect demographic informaiton, so they are optional. 
+
+3. Collecting age information
+```{r, echo=FALSE, fig.cap="age information, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/Q3.png")
+```
+
+4. Collecting gender information 
+```{r, echo=FALSE, fig.cap="gender information, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/Q4.png")
+```
+
+At the end of the survey, we want to redirect the participant to the experiment. Select End of Survey --> Redirect to URL: paste the link of your experiment in the box below (will be edited in Chapter 5 for automatic crediting).
+
+```{r, echo=FALSE, fig.cap="end of survey, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/end_of_survey.png")
+```
+
+Pro: automatic crediting, clean presentation. 
+
+Con: paid through institutional license available to full time faculty only
+
+<span style="color:DeepPink"><font size="5">
+**Example of [consent form](https://yorkufoh.ca1.qualtrics.com/jfe/form/SV_dj4fJLAl9Fe5PNA) done through Qualtrics**
+</font></style>
+
+
+## Adding consent form through PsychoPy
+
+Fitting large bundles of text into PsychoPy can get very messy. The best way to do it is to take a screenshot of the consent form (consent_form.png) and scale the image to fit the screen. Then we can surround it with text on the top and bottom to ask them to read the consent, press 'y' to consent, or press 'escape' key to exit out of screen. 
+
+```{r, echo=FALSE, fig.cap="consent form, PsychoPy"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/consent_image.png")
+```
+
+We'll put a text component on the top of the consent form asking participants to review the form. The y position is adjusted to shift the text above the consent form image. 
+
+```{r, echo=FALSE, fig.cap="text component asking participants to review consent, PsychoPy"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/top_text.png")
+```
+
+Another text component in the bottom of the consent form will used to ask the participants to consent. We will make this text red in order to capture their attention. 
+
+```{r, echo=FALSE, fig.cap="text component describing how to consent, PsychoPy"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/bottom_text.png")
+```
+
+Here we create a keyboard component to register the participant's response to consent. The default key for leaving the experiment is the escape button, so we will set our keyboard keys to 'y' for consenting, and ask participants to press escape if they don't consent.
+
+```{r, echo=FALSE, fig.cap="keyboard component to consent, PsychoPy"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/key_consent.png")
+```
+
+Pro: Free
+
+Con: looks very chunky, requires more techincal skills to get demographics (custom code).
+
+<span style="color:DeepPink"><font size="5">
+**Example of [consent form](https://run.pavlovia.org/Ahsant13/posner_online/) done through PsychoPy**
+</font></style> 
+
+
+## Adding consent form through [Google Forms](https://www.google.ca/forms/about/)
+
+Sign into Google Forms --> Start a new Blank form
+
+Q1: Here participants would need to paste their identification code
+```{r, echo=FALSE, fig.cap="identification code, Google Form "}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/q1_form.png")
+```
+
+
+Q2: You can copy and paste the consent form here or upload the image of the form for easier formatting. Reponse is required to move forward.
+```{r, echo=FALSE, fig.cap="consent form, Qualtrics"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/q2_form.png")
+```
+
+
+Q3 and Q4: demographic information as above (age and gender)
+```{r, echo=FALSE, fig.cap="age & gender information, Google Form"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/q3_q4_form.png")
+```
+
+End of survey: ending the survey with the link to the experiment that the participant must click
+```{r, echo=FALSE, fig.cap="end of survey, Google Form"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/ending_form.png")
+```
+
+Pro: Free. Clean presentation, keeps demographics and consent information separate from data.
+
+Con: participants need to click on link to go to experiment. Manual crediting for participation. 
+
+<span style="color:DeepPink"><font size="5">
+**Example of [consent form](https://docs.google.com/forms/d/e/1FAIpQLSe7X2-_QT-aO43G-Rl840dx5t4tJja4rU2AKUcr4fgao8FarQ/viewform?usp=sf_link) done through Google Form**
+</font></style>
+
+
+
+
+
+
+
+
+

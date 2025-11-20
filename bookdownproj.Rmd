@@ -1,0 +1,164 @@
+--- 
+title: "Creating Online Experiments"
+author: "Tasfia Ahsan [ahsant@my.yorku.ca, York University]"
+date: "`r Sys.Date()`"
+site: bookdown::bookdown_site
+---
+
+# Overview
+
+Placeholder
+
+
+
+<!--chapter:end:index.Rmd-->
+
+---
+output:
+  html_document: default
+  pdf_document: default
+---
+# Initial Setup
+
+**Resources** for this experiment can be found [here](https://drive.google.com/drive/folders/1SrTXSM9n9Ot9OpjQYqxAGZwO3b4I9CQZ?usp=sharing). Please download it before continuing to the next sections.
+
+## **Building:** setting up [PsychoPy](https://www.psychopy.org) 
+
+Install [PsychoPy](https://www.psychopy.org) on your computer, which is what we will use to build our experiment.  
+
+## **Hosting:** setting up [Pavlovia](https://www.pavlovia.org)
+
+You can go to Pavlovia by clicking the link above or access it directly through the PsychoPy interface as shown below:
+
+```{r, echo=FALSE, fig.cap="Accessing Pavlovia through PsychoPy."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/logging-pavlovia.png")
+```
+
+Once you have gone to Pavlovia, create an account with your **yorku email address**. York University has an institutional licensing with Pavlovia that allows you to run all your studies **free of cost** under the account associated with your yorku email. 
+
+Once you've created your Pavlovia account, we will link your local computer to the Pavlovia repository through [gitlab](https://gitlab.pavlovia.org/) by using a SSH key. A SSH key lets your computer securely communicate with gitlab so you can push your changes online. 
+
+To access SSH key setup: log onto gitlab using your credentials, then go to __settings__ and click __SSH key__ from the left hand menu bar.
+
+```{r, echo=FALSE, fig.cap="Finding setting on gitlab."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/settings.png")
+```
+
+```{r, echo=FALSE, fig.cap="SSH key on gitlab setting."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/ssh.png")
+```
+
+You can either generate a [new SSH key](https://gitlab.pavlovia.org/help/ssh/README#generating-a-new-ssh-key-pair) or use an [existing SSH key](https://gitlab.pavlovia.org/help/ssh/README#locating-an-existing-ssh-key-pair). I will summarize the instructions below for generating a new key. 
+
+Open up terminal on your computer and type this at the command prompt to generate a RSA key pair: 
+
+ssh-keygen -o -t rsa -b 4096 -C "example@email.com"
+
+For example:
+```{r, echo=FALSE, fig.cap="Command line for generating RSA key pair."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/rsakey_generating.png")
+```
+
+Press enter to choose the suggested path. Once the path is chosen, create a password (recommended), or press enter twice to skip creating a password. 
+
+Now that your key is generated, add it to the gitlab account.
+
+First, copy your public SSH key by typing in the command below:
+
+**macOS:**
+pbcopy < ~/.ssh/id_ed25519.pub
+
+**WSL / GNU/Linux (requires the xclip package):**
+xclip -sel clip < ~/.ssh/id_ed25519.pub
+
+**Git Bash on Windows:**
+cat ~/.ssh/id_ed25519.pub | clip
+
+Once copied, paste it onto your gitlab account under SSH key.
+
+```{r, echo=FALSE, fig.cap="Pasting SSH key onto gitlab."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/ssh_key_paste.png")
+```
+
+## **Consent:** setting up consent form through survey website (Qualtrics, Google Form).
+
+[Qualtrics](https://www.qualtrics.com/) **(recommended)**: At this time, only full-time psychology professors have [access](https://psycentre.apps01.yorku.ca/wp/qualtrics/) to the licensed version of Qualtrics at York University. If you can request your supervisor to create an account for the lab and let you use it then this is most **optimal** option for online experiments. 
+
+[Google Forms](https://www.google.ca/forms/): Can be setup with any Google accounts.
+
+## **Recruitment:** setting up recruitment websites (URPP, Prolific) 
+
+[URPP](https://yorku.sona-systems.com/): accessible to all graduate students through york email. 
+Cost of running studies = free
+
+[Prolific](https://www.prolific.co/) : need to create account and input money into account before running studies.
+Cost of running studies: to run 40 participants for a 20 minute study shown below so about ~£3.33 ($5.6 CAD) per participant. 
+
+```{r, echo=FALSE, fig.cap="Prolific cost breakdown."}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/prolific_cost.png")
+```
+
+
+
+<!--chapter:end:02-Initial-SetUp.Rmd-->
+
+
+# **Building:**  PsychoPy Builder Interface
+
+Placeholder
+
+
+## Building the Posner Cuing Task experiment 
+### Excel
+### Builder
+### Linking Excel to Builder using a loop
+## Adding Practice Trials
+## Adding instructions, transition and goodbye screen
+### Instruction screen
+### Transition screen
+### Goodbye screen
+
+<!--chapter:end:03-Building.Rmd-->
+
+# **Hosting:** Pavlovia
+
+## Pushing the Posner Cuing Task online 
+
+Let's try to push our current experiment to Pavlovia by clicking either of the two buttons on the top (indicated by orange square). I prefer the first button since it will open up the experiment in the new screen once it commits the changes (so it's easier to visualize the changes).
+```{r, echo=FALSE, fig.cap="pushing experiment to pavlovia"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/pushing.png")
+```
+If you pushed the first button, you should see a warning screen open up as shown below. All PyschoPy experiments are set to Inactive by default so we ened to click on the experiment page and set it to running. Then we are able to run the experiment by clicking the link or the run button. 
+```{r, echo=FALSE, fig.cap="changing experiment to running"}
+knitr::include_graphics("/Users/tasfiaahsan/Creating-Online-Experiments-with-PsychoPy/images/pavlovia_run.png")
+```
+
+
+<!--chapter:end:04-Hosting.Rmd-->
+
+
+# **Consent:** Implementing consent form and demographics 
+
+Placeholder
+
+
+## Adding consent form through [Qualtrics](https://www.qualtrics.com/)
+## Adding consent form through PsychoPy
+## Adding consent form through [Google Forms](https://www.google.ca/forms/about/)
+
+<!--chapter:end:05-Consent.Rmd-->
+
+
+# **Recruitment:** recruiting participants and collecting data online
+
+Placeholder
+
+
+## Recruiting from SONA: Undergraduate Research Participant Pool [URPP](https://yorku.sona-systems.com/)
+### URPP --> Qualtrics --> Pavlovia --> URPP: Automatic Process
+### URPP --> Pavlovia --> URPP: Automatic Process
+## Recruiting from [Prolific](https://www.prolific.co/)
+### Prolific --> Qualtrics --> Pavlovia --> Prolific: Automatic Process
+
+<!--chapter:end:06-Recruitment.Rmd-->
+
